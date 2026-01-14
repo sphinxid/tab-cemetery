@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Cemetery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <h1>⚰️ Tab Cemetery</h1>
+        <div class="ram-saved">
+          <span id="ramSaved">0 MB</span> RAM Saved
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="view-toggle">
+          <button id="gridViewBtn" class="icon-btn view-btn active" title="Grid view">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button id="listViewBtn" class="icon-btn view-btn" title="List view">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 1v6m0 6v6m9-9h-6m-6 0H3m15.364 6.364l-4.243-4.243M9.879 9.879L5.636 5.636m12.728 12.728l-4.243-4.243M9.879 14.121l-4.243 4.243"></path>
+          </svg>
+        </button>
+        <button id="exorciseAllBtn" class="btn btn-danger">Exorcise All</button>
+      </div>
+    </header>
+
+    <main id="graveyard" class="graveyard-grid">
+      <div class="empty-state">
+        <div class="empty-icon">🪦</div>
+        <h2>The Cemetery is Empty</h2>
+        <p>Your inactive tabs will rest here when they pass away.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

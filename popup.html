@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Cemetery Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+  <div class="popup-container">
+    <div class="popup-header">
+      <h2>⚰️ Tab Cemetery - Settings</h2>
+      <button id="openCemeteryBtn" class="icon-btn" title="Open Tab Cemetery">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="popup-content">
+      <div class="setting-group">
+        <label class="setting-label">
+          Close tab that's idle for: <span id="timeoutValue">60</span>
+        </label>
+        <input
+          type="range"
+          id="timeoutSlider"
+          min="15"
+          max="1440"
+          step="15"
+          value="60"
+          class="slider"
+        >
+        <div class="slider-labels">
+          <span>15m</span>
+          <span>12h</span>
+          <span>24h</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">
+          Auto-remove buried tabs after: <span id="cleanupValue">7</span> days
+        </label>
+        <input
+          type="range"
+          id="cleanupSlider"
+          min="1"
+          max="30"
+          step="1"
+          value="7"
+          class="slider"
+        >
+        <div class="slider-labels">
+          <span>1 day</span>
+          <span>15 days</span>
+          <span>30 days</span>
+        </div>
+        <div class="help-text">
+          Automatically remove tabs from graveyard after this many days
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Whitelist (one per line)</label>
+        <textarea
+          id="whitelistInput"
+          class="textarea"
+          rows="6"
+          placeholder="google.com&#10;github.com&#10;/.*\.example\.com/"
+        ></textarea>
+        <div class="help-text">
+          Enter domains (e.g., google.com) or regex patterns (e.g., /.*\.example\.com/)
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="preventPinned" checked>
+          <span>Prevent killing pinned tabs</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="preventAudio" checked>
+          <span>Prevent killing tabs playing audio</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="debugMode">
+          <span>Debug mode (shows console logs)</span>
+        </label>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-item">
+          <div class="stat-label">Buried Tabs</div>
+          <div class="stat-value" id="buriedCount">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">RAM Saved</div>
+          <div class="stat-value" id="ramSaved">0 MB</div>
+        </div>
+      </div>
+
+      <button id="saveBtn" class="btn btn-primary btn-full">Save Settings</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

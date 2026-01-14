@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Cemetery",
+  "version": "1.0",
+  "description": "Automatically closes inactive tabs and saves them in a graveyard for easy restoration",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Cemetery Settings"
+  }
+}
